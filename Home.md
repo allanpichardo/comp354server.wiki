@@ -36,9 +36,8 @@ For more details, check out the best practices here: [https://restfulapi.net/res
 ## The Model Class and ORM
 The `Model` class implements the basic CRUD for any table when it's inherited. Unless the use case needs some specific SQL queries, it's best to stick to the inherited `fromId()`, `save()`, and `delete()` methods. 
 
+![Extending Model](https://www.wristbandnyc.com/modelexample.png)
+
 The following methods must be overwritten:
 * `static getTable()` - return name of the table for your model
 * `toJson()` - return a JSON object with all the fields and values in this model that correspond to the table
-
-Example:
-![Extending Model](https://www.wristbandnyc.com/modelexample.png)
