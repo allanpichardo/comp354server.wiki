@@ -20,15 +20,25 @@ Use resource names and `/` to refer to hierarchical relationships. Each API endp
 
 For example:
 ```
-HTTP GET http://api.example.com/users  //Get all users
+HTTP GET https://rocky-shore-99218.herokuapp.com/users  //Get all users
 
-HTTP POST http://api.example.com/users //Create new user (data passed in as post variables)
+HTTP POST https://rocky-shore-99218.herokuapp.com/users //Create new user (data passed in as post variables)
 
-HTTP GET http://api.example.com/users/{id}  //Get user with the given ID
+HTTP GET https://rocky-shore-99218.herokuapp.com/users/{id}  //Get user with the given ID
 
-HTTP PUT http://api.example.com/users/{id}  //Update user for given ID
+HTTP PUT https://rocky-shore-99218.herokuapp.com/users/{id}  //Update user for given ID
 
-HTTP DELETE http://api.example.com/users/{id}  //Delete user for given ID
+HTTP DELETE https://rocky-shore-99218.herokuapp.com/users/{id}  //Delete user for given ID
 ```
 
 For more details, check out the best practices here: [https://restfulapi.net/resource-naming/](https://restfulapi.net/resource-naming/)
+
+## The Model Class and ORM
+The `Model` class implements the basic CRUD for any table when it's inherited. Unless the use case needs some specific SQL queries, it's best to stick to the inherited `fromId()`, `save()`, and `delete()` methods. 
+
+The following methods must be overwritten:
+* `static getTable()` - return name of the table for your model
+* `toJson()` - return a JSON object with all the fields and values in this model that correspond to the table
+
+Example:
+![Extending Model](https://www.wristbandnyc.com/modelexample.png)
