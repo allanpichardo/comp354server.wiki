@@ -26,7 +26,7 @@ Every call responds with a JSON payload in the following format:
 | `pages` | integer     | The max number of pages for pagination |
 
 # Routes
-## Products
+## Retrieving Products
 | Type | URL | Summary | Parameters
 | ------------- |:-------------:| -----:| -----:|
 | GET | https://rocky-shore-99218.herokuapp.com/products | get a paginated, optionally sorted, list of product summaries | `page` - Current page to view. `max` - Max results per page. `sort` - A key to sort by (must be a key that exists in the results). `asc` - sort ascending |
@@ -35,3 +35,67 @@ Every call responds with a JSON payload in the following format:
 | GET | https://rocky-shore-99218.herokuapp.com/products/(id) | Get full details for product with id `(id)` |
 | GET | https://rocky-shore-99218.herokuapp.com/categories/(id) | Get full details for category with id `(id)`  |
 | GET | https://rocky-shore-99218.herokuapp.com/manufacturers/(id) | Get full details for manufacturer with id `(id)`  |
+## Adding New Products
+| Type | URL | Summary |
+| ------------- |:-------------:| -----:|
+|POST | https://rocky-shore-99218.herokuapp.com/products/| Create New Product |
+
+| Form Field | Example | Summary |
+| ------------- |:-------------:| -----:|
+|`name` | NES Classid Edition |The title of the listing|
+|`price`|100.99|The price of the item|
+|`quantity`|1|The initial quantity|
+|`description`|This is the notorious NES classic edition. It's been hacked with 500 ROMS added. Comes with only one controller.|A long description of the listing|
+|`sellerId`|1|The user ID of the seller|
+|`manufacturer`|Nintendo|The name of the manufacturer|
+|`category`|Video games|The primary category of the product|
+|`image1`|required: (must be an image file) |Image #1|
+|`image2`|optional: image file|Image #2|
+|`image3`|optional: image file|Image #3|
+|`image4`|optional: image file|Image #4|
+### Example Response:
+```JavaScript
+{
+    "is_success": true,
+    "message": "New product added",
+    "contents": [
+        {
+            "id": 17,
+            "name": "NES Classid Edition",
+            "price": 100.99,
+            "quantity": 1,
+            "sellerId": 1,
+            "manufacturerId": 2,
+            "description": "This is the notorious NES classic edition. It's been hacked with 500 ROMS added. Comes with only one controller.",
+            "created": "2019-10-20T20:51:42.000Z",
+            "categories": [
+                {
+                    "id": 2,
+                    "name": "Video games",
+                    "created": "2019-10-20T20:39:56.000Z"
+                }
+            ],
+            "manufacturer": {
+                "id": 2,
+                "name": "Nintendo",
+                "created": "2019-10-20T20:17:28.000Z"
+            },
+            "images": [
+                {
+                    "id": 10,
+                    "productId": 17,
+                    "url": "http://localhost:3040/684b966ac84054bf72ca6dbf243f823c1571604702660.jpeg",
+                    "created": "2019-10-20T20:51:43.000Z"
+                },
+                {
+                    "id": 11,
+                    "productId": 17,
+                    "url": "http://localhost:3040/263943b573df33199bb6aa77c01aea3a1571604702663.jpeg",
+                    "created": "2019-10-20T20:51:43.000Z"
+                }
+            ]
+        }
+    ],
+    "pages": 1
+}
+```
