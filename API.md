@@ -151,7 +151,7 @@ Every call responds with a JSON payload in the following format:
 | ------------- |:-------------:| -----:| -----:|
 | GET | https://rocky-shore-99218.herokuapp.com/cart/{userId} | get all items and their quantities currently placed in the user's shopping cart with userId `{userId}`  | |
 | DELETE | https://rocky-shore-99218.herokuapp.com/cart/{userId} | remove an item or items from a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to remove. `quantity` - the number of items of the aforementioned product to be removed | 
-| POST | https://rocky-shore-99218.herokuapp.com/users/{userId} | add an item or items to a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to add. `quantity` - the number of items of the aforementioned product to be added|
+| POST | https://rocky-shore-99218.herokuapp.com/cart/{userId} | add an item or items to a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to add. `quantity` - the number of items of the aforementioned product to be added|
 
 | Form Field | Example | Summary |
 | ------------- |:-------------:| -----:|
