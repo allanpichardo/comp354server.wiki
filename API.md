@@ -185,7 +185,7 @@ Returns an up-to-date description of the product that was attempted to add to ca
 }
 ```
 ### Example Response (**Succeeded**: _Requested quantity <= Product Quantity_)
-Returns a snapshot of the item placed in the user's cart:
+Returns a snapshot of the item _**and it's current total quantity(!)**_ placed in the user's cart. In this example, user with id 4 already had 1 product with id 19 in the cart -- after adding another, "quantity" was updated to 2:
 ```JavaScript
 {
     "is_success": true,
