@@ -1,3 +1,8 @@
+> #### Quick Links:
+> 1. [Product Routes](https://github.com/allanpichardo/comp354server/wiki/API#product-routes "Product Routes")
+> 2. [User Routes](https://github.com/allanpichardo/comp354server/wiki/API#user-routes "User Routes")
+> 3. [Shopping Cart Routes](https://github.com/allanpichardo/comp354server/wiki/API#user-routes "Shopping Cart Routes")
+
 # Base URL
 https://rocky-shore-99218.herokuapp.com/
 
@@ -153,12 +158,40 @@ Every call responds with a JSON payload in the following format:
 | DELETE | https://rocky-shore-99218.herokuapp.com/cart/{userId} | remove an item or items from a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to remove. `quantity` - the number of items of the aforementioned product to be removed | 
 | POST | https://rocky-shore-99218.herokuapp.com/cart/{userId} | add an item or items to a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to add. `quantity` - the number of items of the aforementioned product to be added|
 
+### Example `GET` Route Call
+**Form Field:** `https://rocky-shore-99218.herokuapp.com/cart/2`
+
+Response:
+```JavaScript
+{
+    "is_success": true,
+    "message": "Got shopping cart items",
+    "contents": [
+        {
+            "id": 1,
+            "userId": 2,
+            "productId": 1,
+            "quantity": 1,
+            "created": "2019-10-25T14:07:38.000Z"
+        },
+        {
+            "id": 4,
+            "userId": 2,
+            "productId": 3,
+            "quantity": 1,
+            "created": "2019-10-29T23:39:35.000Z"
+        }
+    ],
+    "pages": 1
+}
+```
+
 | Form Field | Example | Summary |
 | ------------- |:-------------:| -----:|
 |`productId` | 19|The unique product's id. An integer.|
 |`quantity` | 3|The user's desired quantity to be added to the cart. Must be less or equal to the quantity value in the product table. An integer. |
 
-### Example Route Call
+### Example `POST` Route Call
 | Route Address | Body |
 | ------------- |:-------------:|
 | `https://rocky-shore-99218.herokuapp.com/cart/5` | `{"productId": "19","quantity": "3"}`|
