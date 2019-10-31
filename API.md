@@ -163,7 +163,7 @@ Every call responds with a JSON payload in the following format:
 | ------------- |:-------------:|
 | `https://rocky-shore-99218.herokuapp.com/cart/5` | `{"productId": "19","quantity": "3"}`|
 
-### Example Response 
+### Example Response (**Failed**: _Requested quantity > Product Quantity_)
 ```JavaScript
 {
     "is_success": false,
@@ -178,6 +178,23 @@ Every call responds with a JSON payload in the following format:
             "manufacturerId": 2,
             "description": "This is the notorious NES classic edition. It's been hacked with 500 ROMS added. Comes with only one controller.",
             "created": "2019-10-20T21:12:12.000Z"
+        }
+    ],
+    "pages": 1
+}
+```
+### Example Response (**Succeeded**: _Requested quantity <= Product Quantity_)
+```JavaScript
+{
+    "is_success": true,
+    "message": "Item with productId 19 and quantity 1 added to cart",
+    "contents": [
+        {
+            "id": 9,
+            "userId": 4,
+            "productId": 19,
+            "quantity": 2,
+            "created": "2019-10-31T19:58:36.000Z"
         }
     ],
     "pages": 1
