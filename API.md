@@ -152,3 +152,34 @@ Every call responds with a JSON payload in the following format:
 | GET | https://rocky-shore-99218.herokuapp.com/cart/{userId} | get all items and their quantities currently placed in the user's shopping cart with userId `{userId}`  | |
 | DELETE | https://rocky-shore-99218.herokuapp.com/cart/{userId} | remove an item or items from a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to remove. `quantity` - the number of items of the aforementioned product to be removed | 
 | POST | https://rocky-shore-99218.herokuapp.com/users/{userId} | add an item or items to a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to add. `quantity` - the number of items of the aforementioned product to be added|
+
+| Form Field | Example | Summary |
+| ------------- |:-------------:| -----:|
+|`productId` | 19|The unique product's id. An integer.|
+|`quantity` | 3|The user's desired quantity to be added to the cart. Must be less or equal to the quantity value in the product table. An integer. |
+
+### Example Route Call
+| Route Address | Body |
+| ------------- |:-------------:|
+| `https://rocky-shore-99218.herokuapp.com/users/5` | `{"productId": "19","quantity": "3"}`|
+
+### Example Response 
+```JavaScript
+{
+    "is_success": false,
+    "message": "Check product \"quantity\": The quantity you have asked for is greater than the product stock: 1",
+    "contents": [
+        {
+            "id": 19,
+            "name": "NES Classid Edition",
+            "price": 100.99,
+            "quantity": 1,
+            "sellerId": 1,
+            "manufacturerId": 2,
+            "description": "This is the notorious NES classic edition. It's been hacked with 500 ROMS added. Comes with only one controller.",
+            "created": "2019-10-20T21:12:12.000Z"
+        }
+    ],
+    "pages": 1
+}
+```
