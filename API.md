@@ -116,8 +116,8 @@ Every call responds with a JSON payload in the following format:
 | ------------- |:-------------:| -----:|
 |`password` | password123 |The user's password. A string with min length 8.|
 |`repeat_password` | password123 |The user's password written exactly the same |
-|`firstName`|Sarah|The user's first name. A string with min length 2. |
-|`lastName`|Mills|The user's last name. A string with min length 2.|
+|`firstName`|Anne-Lauré|The user's first name. A required string that must match the following pattern(/^[A-zÀ-ú\-]{2,30}$/). All accented characters and the dash `"-"` are accepted. |
+|`lastName`|Mills|The user's last name. A required string that must match the following pattern(/^[A-zÀ-ú\-]{2,30}$/). All accented characters and the dash `"-"` are accepted. |
 |`primaryAddress`|5573 av Wellsworth|Required: The user's primary address.|
 |`alternateAddress`|421 Main Hospital PO Box 22|Not Required: The user's alternate address.|
 |`email`|sarahm@gmail.com|The user's email. This will also function as their username. A valid email ending in either ".com" or ".net".|
