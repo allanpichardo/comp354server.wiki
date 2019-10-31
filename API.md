@@ -164,6 +164,7 @@ Every call responds with a JSON payload in the following format:
 | `https://rocky-shore-99218.herokuapp.com/cart/5` | `{"productId": "19","quantity": "3"}`|
 
 ### Example Response (**Failed**: _Requested quantity > Product Quantity_)
+Returns an up-to-date description of the product that was attempted to add to cart:
 ```JavaScript
 {
     "is_success": false,
@@ -184,6 +185,7 @@ Every call responds with a JSON payload in the following format:
 }
 ```
 ### Example Response (**Succeeded**: _Requested quantity <= Product Quantity_)
+Returns a snapshot of the item placed in the user's cart:
 ```JavaScript
 {
     "is_success": true,
