@@ -161,7 +161,7 @@ Every call responds with a JSON payload in the following format:
 ### Example Route Call
 | Route Address | Body |
 | ------------- |:-------------:|
-| `https://rocky-shore-99218.herokuapp.com/users/5` | `{"productId": "19","quantity": "3"}`|
+| `https://rocky-shore-99218.herokuapp.com/cart/5` | `{"productId": "19","quantity": "3"}`|
 
 ### Example Response 
 ```JavaScript
