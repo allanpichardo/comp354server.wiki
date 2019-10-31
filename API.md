@@ -196,7 +196,7 @@ Response:
 | ------------- |:-------------:|
 | `https://rocky-shore-99218.herokuapp.com/cart/5` | `{"productId": "19","quantity": "3"}`|
 
-### Example Response (**Failed**: _Requested quantity > Product Quantity_)
+#### Example Response (**Failed**: _Requested quantity > Product Quantity_)
 Returns an up-to-date description of the product that was attempted to add to cart:
 ```JavaScript
 {
@@ -217,7 +217,7 @@ Returns an up-to-date description of the product that was attempted to add to ca
     "pages": 1
 }
 ```
-### Example Response (**Succeeded**: _Requested quantity <= Product Quantity_)
+#### Example Response (**Succeeded**: _Requested quantity <= Product Quantity_)
 Returns a snapshot of the item _**and it's current total quantity(!)**_ placed in the user's cart. In this example, user with id 4 already had 1 product with id 19 in the cart -- after adding another, "quantity" was updated to 2:
 ```JavaScript
 {
