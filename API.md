@@ -121,7 +121,7 @@ Every call responds with a JSON payload in the following format:
 |`lastName`|Mills|The user's last name. A required string that must match the following pattern(/^[A-zÀ-ú\-]{2,30}$/). All accented characters and the dash `"-"` are accepted. |
 |`primaryAddress`|5573 av Wellsworth, Montreal, Canada|Required: The user's primary address.|
 |`alternateAddress`|421 Main Hospital PO Box 22, Montreal, Canada|Not Required: The user's alternate address.|
-|`email`|annelaure_mills@gmail.com|The user's email. This will also function as their username. A valid email ending in either ".com" or ".net".|
+|`email`|annelaure_mills@gmail.com|The user's email. This will also function as their username. The email **must be unique**. A valid email ending in either ".com" or ".net".|
 |`imageUrl`|`profilepic.png` (must be an image file) |The user's profile pic image|
 
 ### Example Response
