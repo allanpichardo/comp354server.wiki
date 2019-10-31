@@ -101,11 +101,11 @@ Every call responds with a JSON payload in the following format:
 ```
 # User Routes
 ## Retrieving and Deleting Users
-| Type | URL | Summary | Parameters
-| ------------- |:-------------:| -----:| -----:|
-| GET | https://rocky-shore-99218.herokuapp.com/users | get all currently registered users on the site | |
-| GET | https://rocky-shore-99218.herokuapp.com/users/{id} | get a specific user with id `{id}` | |
-| DELETE | https://rocky-shore-99218.herokuapp.com/users/{id} | removes the user with id `{id}` from the user database |  |
+| Type | URL | Summary | 
+| ------------- |:-------------:| -----:| 
+| GET | https://rocky-shore-99218.herokuapp.com/users | get all currently registered users on the site | 
+| GET | https://rocky-shore-99218.herokuapp.com/users/{id} | get a specific user with id `{id}` | 
+| DELETE | https://rocky-shore-99218.herokuapp.com/users/{id} | removes the user with id `{id}` from the user database |  
 
 ## Adding New Users
 | Type | URL | Summary |
