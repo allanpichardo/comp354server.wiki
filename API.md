@@ -25,7 +25,7 @@ Every call responds with a JSON payload in the following format:
 | `contents` | array     | An array with the results of the call. The array can contain 1 or many JSON objects |
 | `pages` | integer     | The max number of pages for pagination |
 
-# Routes
+# Product Routes
 ## Retrieving Products
 | Type | URL | Summary | Parameters
 | ------------- |:-------------:| -----:| -----:|
@@ -99,3 +99,26 @@ Every call responds with a JSON payload in the following format:
     "pages": 1
 }
 ```
+# User Routes
+## Retrieving and Deleting Users
+| Type | URL | Summary | Parameters
+| ------------- |:-------------:| -----:| -----:|
+| GET | https://rocky-shore-99218.herokuapp.com/users | get all currently registered users on the site | |
+| GET | https://rocky-shore-99218.herokuapp.com/users/{id} | get a specific user with id `{id}` | |
+| DELETE | https://rocky-shore-99218.herokuapp.com/users/{id} | removes the user with id `{id}` from the user database |  |
+
+## Adding New Users
+| Type | URL | Summary |
+| ------------- |:-------------:| -----:|
+|POST | https://rocky-shore-99218.herokuapp.com/users | Create New User |
+
+| Form Field | Example | Summary |
+| ------------- |:-------------:| -----:|
+|`password` | password123 |The user's password. A string with min length 8.|
+|`repeat_password` | password123 |The user's password written exactly the same |
+|`firstName`|Sarah|The user's first name. A string with min length 2. |
+|`lastName`|Mills|The user's last name. A string with min length 2.|
+|`primaryAddress`|5573 av Wellsworth|Required: The user's primary address.|
+|`alternateAddress`|421 Main Hospital PO Box 22|Not Required: The user's alternate address.|
+|`email`|sarahm@gmail.com|The user's email. This will also function as their username. A valid email ending in either ".com" or ".net".|
+|`imageUrl`|(must be an image file) |The user's profile pic image|
