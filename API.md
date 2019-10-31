@@ -108,9 +108,10 @@ Every call responds with a JSON payload in the following format:
 | DELETE | https://rocky-shore-99218.herokuapp.com/users/{id} | removes the user with id `{id}` from the user database |  
 
 ## Adding New Users
-| Type | URL | Summary |
-| ------------- |:-------------:| -----:|
+| Type | URL | Summary | Parameters
+| ------------- |:-------------:| -----:| -----:|
 |POST | https://rocky-shore-99218.herokuapp.com/users | Create New User |
+|POST | https://rocky-shore-99218.herokuapp.com/users/{id} | Update Existing User | change the details of a user with id `{id}` |
 
 | Form Field | Example | Summary |
 | ------------- |:-------------:| -----:|
@@ -118,7 +119,36 @@ Every call responds with a JSON payload in the following format:
 |`repeat_password` | password123 |The user's password written exactly the same |
 |`firstName`|Anne-Lauré|The user's first name. A required string that must match the following pattern(/^[A-zÀ-ú\-]{2,30}$/). All accented characters and the dash `"-"` are accepted. |
 |`lastName`|Mills|The user's last name. A required string that must match the following pattern(/^[A-zÀ-ú\-]{2,30}$/). All accented characters and the dash `"-"` are accepted. |
-|`primaryAddress`|5573 av Wellsworth|Required: The user's primary address.|
-|`alternateAddress`|421 Main Hospital PO Box 22|Not Required: The user's alternate address.|
-|`email`|sarahm@gmail.com|The user's email. This will also function as their username. A valid email ending in either ".com" or ".net".|
-|`imageUrl`|(must be an image file) |The user's profile pic image|
+|`primaryAddress`|5573 av Wellsworth, Montreal, Canada|Required: The user's primary address.|
+|`alternateAddress`|421 Main Hospital PO Box 22, Montreal, Canada|Not Required: The user's alternate address.|
+|`email`|annelaure_mills@gmail.com|The user's email. This will also function as their username. A valid email ending in either ".com" or ".net".|
+|`imageUrl`|`profilepic.png` (must be an image file) |The user's profile pic image|
+
+### Example Response
+```JavaScript
+{
+    "is_success": true,
+    "message": "User created",
+    "contents": [
+        {
+            "id": 59,
+            "password": "password123",
+            "firstName": "Anne-Lauré",
+            "lastName": "Mills",
+            "primaryAddress": "5573 av Wellsworth, Montreal, Canada",
+            "alternateAddress": "421 Main Hospital PO Box 22, Montreal, Canada",
+            "imageUrl": "http://localhost:3040/profiles/ce445438a549abb1d4efb9826f149c791572524870030.png",
+            "email": "annelaure_mills@gmail.com",
+            "created": "2019-10-31T12:27:50.000Z"
+        }
+    ],
+    "pages": 1
+}
+```
+# Cart Routes
+## Retrieving, Deleting, and Adding to a User's Shopping Cart
+| Type | URL | Summary | Parameters |
+| ------------- |:-------------:| -----:| -----:|
+| GET | https://rocky-shore-99218.herokuapp.com/cart/{userId} | get all items and their quantities currently placed in the user's shopping cart with userId `{userId}`  | |
+| DELETE | https://rocky-shore-99218.herokuapp.com/cart/{userId} | remove an item or items from a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to remove. `quantity` - the number of items of the aforementioned product to be removed | 
+| POST | https://rocky-shore-99218.herokuapp.com/users/{userId} | add an item or items to a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to add. `quantity` - the number of items of the aforementioned product to be added|
