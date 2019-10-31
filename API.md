@@ -1,7 +1,7 @@
 > #### Quick Links:
 > 1. [Product Routes](https://github.com/allanpichardo/comp354server/wiki/API#product-routes "Product Routes")
 > 2. [User Routes](https://github.com/allanpichardo/comp354server/wiki/API#user-routes "User Routes")
-> 3. [Shopping Cart Routes](https://github.com/allanpichardo/comp354server/wiki/API#user-routes "Shopping Cart Routes")
+> 3. [Shopping Cart Routes](https://github.com/allanpichardo/comp354server/wiki/API#cart-routes "Shopping Cart Routes")
 
 # Base URL
 https://rocky-shore-99218.herokuapp.com/
