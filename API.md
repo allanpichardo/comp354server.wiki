@@ -116,7 +116,7 @@ Every call responds with a JSON payload in the following format:
 | Type | URL | Summary | Parameters
 | ------------- |:-------------:| -----:| -----:|
 |POST | https://rocky-shore-99218.herokuapp.com/users | **Create** New User |
-|POST | https://rocky-shore-99218.herokuapp.com/users/{id} | **Update** Existing User | change the details of a user with id `{id}` |
+|PUT | https://rocky-shore-99218.herokuapp.com/users/{id} | **Update** Existing User | change the details of a user with id `{id}` |
 
 | Form Field | Example | Summary |
 | ------------- |:-------------:| -----:|
