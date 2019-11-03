@@ -112,11 +112,17 @@ Every call responds with a JSON payload in the following format:
 | GET | https://rocky-shore-99218.herokuapp.com/users/{id} | get a specific user with id `{id}` | 
 | DELETE | https://rocky-shore-99218.herokuapp.com/users/{id} | removes the user with id `{id}` from the user database |  
 
+## Updating Users
+| Type | URL | Summary | Form Field
+| ------------- |:-------------:| -----:| -----:|
+|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/update-profileImage | Update a User's **ProfileImage** with `{id}` | `image` - must be an image file. The user's new profile pic |
+|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/update-details | Update a User's **Details** with `{id}`| `firstName`, `lastName`, `primaryAddress`, `alternateAddress`. User can submit any combination. Subject to the same rules as a POST request.|
+|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/update-password | Update a User's **Password** with `{id}` | `password` - the user's desired new password.|
+
 ## Adding New Users
 | Type | URL | Summary | Parameters
 | ------------- |:-------------:| -----:| -----:|
-|POST | https://rocky-shore-99218.herokuapp.com/users | **Create** New User |
-|PUT | https://rocky-shore-99218.herokuapp.com/users/{id} | **Update** Existing User | change the details of a user with id `{id}` |
+|POST | https://rocky-shore-99218.herokuapp.com/users | Create New User |
 
 | Form Field | Example | Summary |
 | ------------- |:-------------:| -----:|
@@ -127,7 +133,7 @@ Every call responds with a JSON payload in the following format:
 |`primaryAddress`|5573 av Wellsworth, Montreal, Canada|Required: The user's primary address.|
 |`alternateAddress`|421 Main Hospital PO Box 22, Montreal, Canada|Not Required: The user's alternate address.|
 |`email`|annelaure_mills@gmail.com|The user's email. This will also function as their username. The email **must be unique**. A valid email ending in either ".com" or ".net".|
-|`imageUrl`|`profilepic.png` (must be an image file) |The user's profile pic image|
+|`image`|`profilepic.png` (must be an image file) |The user's profile pic image|
 
 ### Example Response
 ```JavaScript
@@ -152,11 +158,11 @@ Every call responds with a JSON payload in the following format:
 ```
 # Cart Routes
 ## Retrieving, Deleting, and Adding to a User's Shopping Cart
-| Type | URL | Summary | Parameters |
+| Type | URL | Summary | Form Field |
 | ------------- |:-------------:| -----:| -----:|
-| GET | https://rocky-shore-99218.herokuapp.com/cart/{userId} | get all items and their quantities currently placed in the user's shopping cart with userId `{userId}`  | |
-| DELETE | https://rocky-shore-99218.herokuapp.com/cart/{userId} | remove an item or items from a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to remove. `quantity` - the number of items of the aforementioned product to be removed | 
-| POST | https://rocky-shore-99218.herokuapp.com/cart/{userId} | add an item or items to a user's shopping cart with userId `{userId}`| `productId` - The product with the productId that the user wishes to add. `quantity` - the number of items of the aforementioned product to be added|
+| GET | https://rocky-shore-99218.herokuapp.com/users/{id}/cart | get all items and their quantities currently placed in the user's shopping cart with userId `{id}`  | |
+| DELETE | https://rocky-shore-99218.herokuapp.com/users/{id}/cart | remove an item or items from a user's shopping cart with userId `{id}`| `productId` - The product with the productId that the user wishes to remove. `quantity` - the number of items of the aforementioned product to be removed | 
+| POST | https://rocky-shore-99218.herokuapp.com/users/{id}/cart | add an item or items to a user's shopping cart with userId `{id}`| `productId` - The product with the productId that the user wishes to add. `quantity` - the number of items of the aforementioned product to be added|
 
 | Form Field | Example | Summary |
 | ------------- |:-------------:| -----:|
@@ -164,7 +170,7 @@ Every call responds with a JSON payload in the following format:
 |`quantity` | 3|The user's desired quantity to be added to the cart. Must be less or equal to the quantity value in the product table. An integer. |
 
 ### Example `GET` Route Call
-**Form Field:** `https://rocky-shore-99218.herokuapp.com/cart/2`
+**Form Field:** `https://rocky-shore-99218.herokuapp.com/users/2/cart`
 
 Response:
 ```JavaScript
@@ -194,7 +200,7 @@ Response:
 ### Example `POST` Route Call
 | Route Address | Body |
 | ------------- |:-------------:|
-| `https://rocky-shore-99218.herokuapp.com/cart/5` | `{"productId": "19","quantity": "3"}`|
+| `https://rocky-shore-99218.herokuapp.com/users/5/cart` | `{"productId": "19","quantity": "3"}`|
 
 #### _Failed_ Example Response (Requested quantity > Product Quantity)
 Returns an up-to-date description of the product that was attempted to add to cart:
@@ -205,7 +211,7 @@ Returns an up-to-date description of the product that was attempted to add to ca
     "contents": [
         {
             "id": 19,
-            "name": "NES Classid Edition",
+            "name": "NES Classic Edition",
             "price": 100.99,
             "quantity": 1,
             "sellerId": 1,
@@ -218,7 +224,7 @@ Returns an up-to-date description of the product that was attempted to add to ca
 }
 ```
 #### _Succeeded_ Example Response (Requested quantity <= Product Quantity)
-Returns a snapshot of the item _**and it's current total quantity(!)**_ placed in the user's cart. In this example, user with id 4 already had 1 product with id 19 in the cart -- after adding another, "quantity" was updated to 2:
+Returns a snapshot of the item _**and it's current total quantity(!)**_ placed in the user's cart. In this example, user with userId 4 already had 1 product with productId 19 in the cart -- after adding another, "quantity" was updated to 2:
 ```JavaScript
 {
     "is_success": true,
