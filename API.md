@@ -115,9 +115,9 @@ Every call responds with a JSON payload in the following format:
 ## Updating Users
 | Type | URL | Summary | Form Field
 | ------------- |:-------------:| -----:| -----:|
-|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/update-profileImage | Update a User's **ProfileImage** with `{id}` | `image` - must be an image file. The user's new profile pic |
-|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/update-details | Update a User's **Details** with `{id}`| `firstName`, `lastName`, `primaryAddress`, `alternateAddress`. User can submit any combination. Subject to the same rules as a POST request.|
-|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/update-password | Update a User's **Password** with `{id}` | `password` - the user's desired new password.|
+|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/profileImage | Update a User's **ProfileImage** with `{id}` | `image` - must be an image file. The user's new profile pic |
+|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/details | Update a User's **Details** with `{id}`| `firstName`, `lastName`, `primaryAddress`, `alternateAddress`. User can submit any combination. Subject to the same rules as a POST request.|
+|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/password | Update a User's **Password** with `{id}` | `password` - the user's desired new password.|
 
 ## Adding New Users
 | Type | URL | Summary | Parameters
