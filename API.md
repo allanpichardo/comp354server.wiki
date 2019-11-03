@@ -114,14 +114,14 @@ Every call responds with a JSON payload in the following format:
 
 ## Updating Users
 | Type | URL | Summary | Form Field
-| ------------- |:-------------:| -----:| -----:|
+| ------------- |:------------:| -----:| ------:|
 |PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/profileImage | Update a User's **ProfileImage** with `{id}` | `image` - must be an image file. The user's new profile pic |
 |PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/details | Update a User's **Details** with `{id}`| `firstName`, `lastName`, `primaryAddress`, `alternateAddress`. User can submit any combination. Subject to the same rules as a POST request.|
 |PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/password | Update a User's **Password** with `{id}` | `password` - the user's desired new password.|
 
 ## Adding New Users
-| Type | URL | Summary | Parameters
-| ------------- |:-------------:| -----:| -----:|
+| Type | URL | Summary 
+| ------------- |:-------------:| -----:| 
 |POST | https://rocky-shore-99218.herokuapp.com/users | Create New User |
 
 | Form Field | Example | Summary |
@@ -170,7 +170,7 @@ Every call responds with a JSON payload in the following format:
 |`quantity` | 3|The user's desired quantity to be added to the cart. Must be less or equal to the quantity value in the product table. An integer. |
 
 ### Example `GET` Route Call
-**Form Field:** `https://rocky-shore-99218.herokuapp.com/users/2/cart`
+**Route Address:** `https://rocky-shore-99218.herokuapp.com/users/2/cart`
 
 Response:
 ```JavaScript
@@ -200,7 +200,7 @@ Response:
 ### Example `POST` Route Call
 | Route Address | Body |
 | ------------- |:-------------:|
-| `https://rocky-shore-99218.herokuapp.com/users/5/cart` | `{"productId": "19","quantity": "3"}`|
+| `https://rocky-shore-99218.herokuapp.com/users/4/cart` | `{"productId": "19","quantity": "3"}`|
 
 #### _Failed_ Example Response (Requested quantity > Product Quantity)
 Returns an up-to-date description of the product that was attempted to add to cart:
