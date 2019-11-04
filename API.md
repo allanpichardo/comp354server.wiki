@@ -117,7 +117,7 @@ Every call responds with a JSON payload in the following format:
 | ------------- |:------------:| -----:| ------:|
 |PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/profileImage | Update a User's **ProfileImage** with `{id}` | `image` - must be an image file. The user's new profile pic |
 |PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/details | Update a User's **Details** with `{id}`| `firstName`, `lastName`, `primaryAddress`, `alternateAddress`. User can submit any combination. Subject to the same rules as a POST request.|
-|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/password | Update a User's **Password** with `{id}` | `password` - the user's desired new password.|
+|PUT | https://rocky-shore-99218.herokuapp.com/users/{id}/password | Update a User's **Password** with `{id}` | `currentPassword` - the user's current password. `newPassword` - the user's desired new password.|
 
 ## Adding New Users
 | Type | URL | Summary 
