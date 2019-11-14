@@ -2,6 +2,7 @@
 > 1. [Product Routes](https://github.com/allanpichardo/comp354server/wiki/API#product-routes "Product Routes")
 > 2. [User Routes](https://github.com/allanpichardo/comp354server/wiki/API#user-routes "User Routes")
 > 3. [Shopping Cart Routes](https://github.com/allanpichardo/comp354server/wiki/API#cart-routes "Shopping Cart Routes")
+> 4. [Order Routes](https://github.com/allanpichardo/comp354server/wiki/API#order-routes "Order Routes")
 
 # Base URL
 https://rocky-shore-99218.herokuapp.com/
@@ -207,7 +208,7 @@ Returns an up-to-date description of the product that was attempted to add to ca
 ```JavaScript
 {
     "is_success": false,
-    "message": "Check product \"quantity\": The quantity you have asked for is greater than the product stock: 1",
+    "message": "Check product \"quantity\": The quantity you have asked for (3) is greater than the product stock (1)",
     "contents": [
         {
             "id": 19,
@@ -224,7 +225,7 @@ Returns an up-to-date description of the product that was attempted to add to ca
 }
 ```
 #### _Succeeded_ Example Response (Requested quantity <= Product Quantity)
-Returns a snapshot of the item _**and it's current total quantity(!)**_ placed in the user's cart. In this example, user with userId 4 already had 1 product with productId 19 in the cart -- after adding another, "quantity" was updated to 2:
+Returns a snapshot of the item and it's current **total** quantity placed in the user's cart. In this example, user with userId 4 already had 1 product with productId 19 in the cart -- after adding another, "quantity" was updated to 2:
 ```JavaScript
 {
     "is_success": true,
@@ -236,6 +237,58 @@ Returns a snapshot of the item _**and it's current total quantity(!)**_ placed i
             "productId": 19,
             "quantity": 2,
             "created": "2019-10-31T19:58:36.000Z"
+        }
+    ],
+    "pages": 1
+}
+```
+
+# Order Routes
+## Getting a User's order history
+| Type | URL | Summary |
+| ------------- |:-------------:| -----:|
+| GET | https://rocky-shore-99218.herokuapp.com/users/{id}/orders | get entire history of user's orders with userId `{id}`  | 
+
+## Posting a new order
+| Type | URL | Summary | Form Field |
+| ------------- |:-------------:| -----:| -----:|
+| POST | https://rocky-shore-99218.herokuapp.com/users/{id}/orders | process the contents of a user's cart with userId `{id}` | `shippingAddress` - the user's choice between their _primaryAddress_ or _alternateAddress_ |
+
+#### Clarification:
+The POST Route looks at every item that user with userId `{id}` has in their cart, and attempts to add each to the database table _Orders_. If successful, this signifies that the item has been purchased. 
+
+**Notice**: processing a user's cart orders changes other tables in the database: the items in _ShoppingCart_ are deleted, and the `quantity` in _Products_ is deducted.
+
+### Example `POST` Route Call
+| Route Address | Body |
+| ------------- |:-------------:|
+| `https://rocky-shore-99218.herokuapp.com/users/2/orders` | `{"shippingAddress": "412 InAndOut Road"`|
+```JavaScript
+{
+    "is_success": true,
+    "message": "order placed",
+    "contents": [
+        {
+            "id": 71,
+            "buyerId": 2,
+            "sellerId": 130,
+            "productId": 36,
+            "shippingAddress": "412 InAndOut Road",
+            "quantity": 3,
+            "totalCost": 60,
+            "delivered": 0,
+            "created": "2019-11-07T17:04:05.000Z"
+        },
+        {
+            "id": 72,
+            "buyerId": 2,
+            "sellerId": 1,
+            "productId": 1,
+            "shippingAddress": "412 InAndOut Road",
+            "quantity": 1,
+            "totalCost": 749.99,
+            "delivered": 0,
+            "created": "2019-11-07T17:04:05.000Z"
         }
     ],
     "pages": 1
