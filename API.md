@@ -262,7 +262,7 @@ The POST Route looks at every item that user with userId `{id}` has in their car
 ### Example `POST` Route Call
 | Route Address | Body |
 | ------------- |:-------------:|
-| `https://rocky-shore-99218.herokuapp.com/users/2/orders` | `{"shippingAddress": "412 InAndOut Road"`|
+| `https://rocky-shore-99218.herokuapp.com/users/2/orders` | `{ "shippingAddress": "412 InAndOut Road" }`|
 ```JavaScript
 {
     "is_success": true,
